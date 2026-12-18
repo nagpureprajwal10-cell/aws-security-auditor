@@ -1,0 +1,51 @@
+[
+  {
+    "service": "S3",
+    "resource": "prod-customer-backups-public",
+    "issue": "Bucket ACL allows public access",
+    "severity": "CRITICAL",
+    "remediation": "Enable S3 Block Public Access and remove public ACL grants."
+  },
+  {
+    "service": "IAM",
+    "resource": "dev-contractor -> WildcardAdminPolicy",
+    "issue": "Wildcard administrative policy (Action: *, Resource: *)",
+    "severity": "CRITICAL",
+    "remediation": "Replace wildcard policy with least-privilege scoped permissions."
+  },
+  {
+    "service": "S3",
+    "resource": "prod-customer-backups-public",
+    "issue": "S3 Block Public Access is not fully enabled",
+    "severity": "HIGH",
+    "remediation": "Enable all four S3 Public Access Block settings."
+  },
+  {
+    "service": "IAM",
+    "resource": "dev-contractor",
+    "issue": "IAM user does not have MFA enabled",
+    "severity": "HIGH",
+    "remediation": "Enforce virtual or hardware MFA for all IAM users."
+  },
+  {
+    "service": "IAM",
+    "resource": "cloud-admin",
+    "issue": "IAM user does not have MFA enabled",
+    "severity": "HIGH",
+    "remediation": "Enforce virtual or hardware MFA for all IAM users."
+  },
+  {
+    "service": "EC2",
+    "resource": "web-tier-sg (sg-bdcbea51caa2437c4)",
+    "issue": "Port 22 (SSH) exposed to 0.0.0.0/0",
+    "severity": "HIGH",
+    "remediation": "Restrict SSH access to trusted VPN/office CIDR blocks."
+  },
+  {
+    "service": "EC2",
+    "resource": "web-tier-sg (sg-bdcbea51caa2437c4)",
+    "issue": "Port 3389 (RDP) exposed to 0.0.0.0/0",
+    "severity": "HIGH",
+    "remediation": "Restrict RDP access to trusted VPN/office CIDR blocks."
+  }
+]

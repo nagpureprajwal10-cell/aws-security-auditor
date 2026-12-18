@@ -1,0 +1,8 @@
+service,resource,issue,severity,remediation
+S3,prod-customer-backups-public,Bucket ACL allows public access,CRITICAL,Enable S3 Block Public Access and remove public ACL grants.
+IAM,dev-contractor -> WildcardAdminPolicy,"Wildcard administrative policy (Action: *, Resource: *)",CRITICAL,Replace wildcard policy with least-privilege scoped permissions.
+S3,prod-customer-backups-public,S3 Block Public Access is not fully enabled,HIGH,Enable all four S3 Public Access Block settings.
+IAM,dev-contractor,IAM user does not have MFA enabled,HIGH,Enforce virtual or hardware MFA for all IAM users.
+IAM,cloud-admin,IAM user does not have MFA enabled,HIGH,Enforce virtual or hardware MFA for all IAM users.
+EC2,web-tier-sg (sg-bdcbea51caa2437c4),Port 22 (SSH) exposed to 0.0.0.0/0,HIGH,Restrict SSH access to trusted VPN/office CIDR blocks.
+EC2,web-tier-sg (sg-bdcbea51caa2437c4),Port 3389 (RDP) exposed to 0.0.0.0/0,HIGH,Restrict RDP access to trusted VPN/office CIDR blocks.
